@@ -25,3 +25,38 @@ j-
 4- Editar livro
 5- 
 '''
+#Cadastro de livro
+'''
+Título:
+Autor:
+Gênero:
+Ano:
+Nº de páginas:
+Sinopse:
+Status de leitua:
+Localização:
+Resumo:
+'''
+#Gênero
+'''
+Boy's Love (BL)
+Yaoi
+Fantasia
+Épico
+Romance
+Ficção científica
+Sobrenatural
+Terror
+'''
+#Status de leitura
+'''
+Não lido
+Lendo
+Lido
+'''
+#Localização
+'''
+Estante
+Caixa
+Casa de
+'''
