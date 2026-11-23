@@ -6,16 +6,16 @@ Angel Rodrigues de Santana
 
 ## Descrição do projeto
 
-[Preencher]
+[Uma programa em cli para organizar o acervo pessoal.]
 
 ## Como executar
 
-[Preencher]
+[Ainda não sei.]
 
 ## Bibliotecas utilizadas
 
-[Preencher]
+[Nem sei o que é.]
 
 ## Responsabilidades
 
-[Preencher]
+[Não sei ainda do que se trata.]
