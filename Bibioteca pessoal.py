@@ -44,7 +44,7 @@ n- novo
 '''
 
 #Ficha 0 do livro
-ficha'''
+ficha='''
 Prmeira edição: (data e hora, minuto e segundo; este é o código do livro no sistema)
 Última edição: (data e hora, este será o filtro 0 do menu inicial)
 Título: 0
@@ -64,6 +64,8 @@ autor='''
 b- buscar autor
 
 Digite o nome do autor, passe pro próximo tópico ou termine por aqui.
+'''
+
 autores='''
 #Lista de autores
 '''
@@ -140,3 +142,5 @@ Digite ou (ctrl+shft+c) para colar uma sinopse pronta.
 resumo='''
 Diga o que você achou do livro.
 '''
+
+print(inicial)
