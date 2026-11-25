@@ -33,7 +33,7 @@ d- desistir (volta ao menu inicial)
 #O mínimo necessário para cadastro é um título.
 #O Menu vai aparecendo aos poucos.
 
-editar'''
+editar='''
 Digite a informação ou selecione uma opção:
 Enter - pŕoximo
 d- Desistir
@@ -66,9 +66,9 @@ b- buscar autor
 Digite o nome do autor, passe pro próximo tópico ou termine por aqui.
 '''
 
-autores='''
+
 #Lista de autores
-'''
+autores='''
 Digite a primeira letra do primeiro nome.
 '''
 #Gênero
