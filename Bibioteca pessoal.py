@@ -2,6 +2,7 @@
 
 
 #10 títulos por vez
+
 '''
 Página inicial: 1 de 1
 Organizado por: Última edição
@@ -72,6 +73,7 @@ Sinopse: um livro
 Resumo: sem resumo por hoje
 '''
 #Autor(a/e)s
+
 '''
 1- buscar autor
 
@@ -174,5 +176,5 @@ Digite ou (ctrl+shft+c) para colar uma sinopse pronta.
 '''
 #Resumo
 '''
-Diga o que você achou do resumo
+Diga o que você achou do livro.
 '''
