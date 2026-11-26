@@ -166,7 +166,7 @@ Resumo: sem resumo por hoje
 '''
 
 def a():
-    global pagina = 1
+    global pagina
     nome_livro = input()
     novo_livro = open(f"{nome_livro}.txt", "a")
     ficha = ficha0.replace("Título: nenhum", f"Título: {nome_livro}")
@@ -177,6 +177,7 @@ def a():
     salvar = open("livros.txt", "a")
     salvar.write(nome_livro + "\n")
     salvar.close()
+    pagina = 1
     i()
 
 
