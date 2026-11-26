@@ -54,12 +54,17 @@ Local: discreto sem local
 Sinopse: um livro
 Resumo: sem resumo por hoje
 '''
+#Nome do livro
+nome = '''
+Digite o nome do livro. É o mínimo que você precisa para um cadastro.
+'''
+
 #Autor(a/e)s
 
 autor='''
 b- buscar autor
 
-Digite o nome do autor, passe pro próximo tópico ou termine por aqui.
+Digite o nome do autor, ou busque por um autor anteriormente cadastrado.
 '''
 
 
@@ -150,8 +155,11 @@ print("7-" )
 print("8-" )
 print("9-" )
 print(menu)
+open("livros.txt","x")
+
 entrada = input("")
 
 if entrada == "a":
-    print()
+    print(nome)
+    print(editar)
 
