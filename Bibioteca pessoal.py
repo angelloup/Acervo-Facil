@@ -10,14 +10,39 @@ Organizado por: Última edição
 
 menu='''
 a- Adicionar livro
+e- Editar livro
 p- Próxima página / única página
 m- Mudar filtro
 b- Buscar livro
 x- Sair
 '''
+
+lista_de_livros = ()
+
+def pagina_inicial():
+    print(inicial)
+    print(f"1- {lista_de_livros[0]}")
+    print(f"2- {lista_de_livros[1]}")
+    print(f"3- {lista_de_livros[2]}")
+    print(f"4- {lista_de_livros[3]}")
+    print(f"5- {lista_de_livros[4]}")
+    print(f"6- {lista_de_livros[5]}")
+    print(f"7- {lista_de_livros[6]}")
+    print(f"8- {lista_de_livros[7]}")
+    print(f"9- {lista_de_livros[8]}")
+    print(menu)
+
+
+def i():
+    print(f"{inicial}\n{menu}")
+
+def e():
+    input("Qual livro quer editar? ")
+
+
 #Organizar por:
 filtro='''
-d- desistir (volta ao menu inicial)
+i- Página inicial
 1- Título
 2- Autor(a/e)s
 3- Gênero
@@ -33,16 +58,16 @@ d- desistir (volta ao menu inicial)
 
 editar='''
 Digite a informação ou selecione uma opção:
-d- Desistir
+i- página inicial
 e- esqueci uma coisa
 t- terminar
 p- pula
-n- novo
 '''
+    
 
 #Ficha 0 do livro
-ficha='''
-Título: 0
+ficha0='''
+Título: nenhum
 Autor(a/e)s: Beltrana; Fulane; Ciclano
 Gênero: agênero
 Ano: 0000
@@ -53,6 +78,19 @@ Local: discreto sem local
 Sinopse: um livro
 Resumo: sem resumo por hoje
 '''
+
+def novo_livro():
+    nome_livro = input()
+    novo_livro = open(f"{nome_livro}.txt", "a")
+    ficha = ficha0.replace("Título: nenhum", f"Título: {nome_livro}")
+    novo_livro.write(ficha)
+    novo_livro.close()
+    lista_de_livros.append(nome_livro)
+
+
+
+
+
 #Nome do livro
 nome = '''
 Digite o nome do livro. É o mínimo que você precisa para um cadastro.
@@ -142,35 +180,29 @@ Digite ou (ctrl+shft+c) para colar uma sinopse pronta.
 resumo='''
 Diga o que você achou do livro.
 '''
-
-print(inicial)
-print("1-" )
-print("2-" )
-print("3-" )
-print("4-" )
-print("5-" )
-print("6-" )
-print("7-" )
-print("8-" )
-print("9-" )
-print(menu)
-livros = open("livros.txt","x")
-
+pagina_inicial()
+#Criar o arquivlo dos livros
+livros = open("livros.txt","a")
 livros.close()
+
 entrada = input("")
 
-if entrada == d:
-    print(inicial)
-elif entrada == "a":
+if entrada == "a":
     print(nome)
     print(editar)
-    entrada2 = input("")
-    livros = open("livros.txt","a")
-    novolivro = open(entrada2, "x")
-    novolivro.close()
-    livros.close()
-    print(f'O livro {entrada2} foi adicionado.')
-    print(editar)
-    entrada3 = input()
-    if entrada3 == t:
-        print(inicial)
+    editando = input("")
+    if editando == "d":
+        i()
+    elif editanto == 
+elif entrada == "p":
+    print("Página 2 de 2")
+elif entrada == "m":
+    print(filtro)
+elif entrada == "b":
+    print("(Busca")
+elif entrada == "x":
+    print("Fechando boblioteca.")
+else:
+    print("Opção inválida.")
+
+
