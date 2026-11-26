@@ -11,10 +11,11 @@ Organizado por: Última edição
 menu='''
 a- Adicionar livro
 e- Editar livro
-p- Próxima página / única página
+p- Próxima página
+v- Voltar página
 m- Mudar filtro
 b- Buscar livro
-x- Sair
+s- Sair
 '''
 #criar arquivo com títulos
 ler_livros = open("livros.txt", "a")
@@ -22,8 +23,8 @@ ler_livros.close()
 
 #ler os títulos dos livros e fazer uma lista
 ler_livros = open("livros.txt", "r")
-lista_de_livros = lerlivros.read().splitlines()
-lerlivros.close()
+lista_de_livros = ler_livros.read().splitlines()
+ler_livros.close()
 
 pagina = 1
 
@@ -107,7 +108,7 @@ def novo_livro():
     novo_livro.close()
     lista_de_livros.append(nome_livro)
     salvar = open("livros.txt", "a")
-    salvar.write(nome_livro + \n)
+    salvar.write(nome_livro + "\n")
     salvar.close()
 
 
@@ -154,7 +155,7 @@ Ou pare por aqui.
 '''
 
 #Nº de páginas
-pagina='''
+numero_paginas='''
 Digite o número de páginas do livro.
 '''
 
@@ -208,31 +209,37 @@ pagina_inicial()
 livros = open("livros.txt","a")
 livros.close()
 
-entrada = input("")
+while True:
+    pagina_inicial
+    entrada = input("")
+    if entrada == "a":
+        print(nome)
+        print(editar)
+        editando = input("")
+        if editando == "i":
+            i()
+        elif editando == "e":
+                e()
 
-if entrada == "a":
-    print(nome)
-    print(editar)
-    editando = input("")
-    if editando == "i":
-        i()
-    elif editando == "e":
-            e()
-
-elif entrada == "p":
-    if pagina * 9 < len(lista_de_livros):
-        pagina = pagina + 1
-        pagina_inicial()
+    elif entrada == "p":
+        if pagina * 9 < len(lista_de_livros):
+            pagina = pagina + 1
+            pagina_inicial()
+        else:
+            print("Não tem mais páginas.")
+    elif entrada =="v":
+        if pagina > 1:
+            pagina -= 1
+        else:
+            print("Não tem página antes dessa.")
+    elif entrada == "m":
+        print(filtro)
+    elif entrada == "b":
+        print("(Busca")
+    elif entrada == "s":
+        print("Fechando boblioteca.")
+        break
     else:
-        print("Não tem mais páginas.")
-        pagina_inicial()
-elif entrada == "m":
-    print(filtro)
-elif entrada == "b":
-    print("(Busca")
-elif entrada == "x":
-    print("Fechando boblioteca.")
-else:
-    print("Opção inválida.")
+        print("Opção inválida.")
 
 
