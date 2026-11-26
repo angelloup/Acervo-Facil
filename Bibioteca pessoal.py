@@ -17,7 +17,8 @@ b- Buscar livro
 x- Sair
 '''
 
-lista_de_livros = ()
+lista_de_livros = []
+
 
 def pagina_inicial():
     print(inicial)
@@ -36,10 +37,6 @@ def pagina_inicial():
 def i():
     print(f"{inicial}\n{menu}")
 
-def e():
-    input("Qual livro quer editar? ")
-
-
 #Organizar por:
 filtro='''
 i- Página inicial
@@ -50,6 +47,7 @@ i- Página inicial
 5- Status de leitura (ultima atualização)
 6- Local
 '''
+
 #Editar
 
 #Menu de cadastro
@@ -57,12 +55,30 @@ i- Página inicial
 #O Menu vai aparecendo aos poucos.
 
 editar='''
-Digite a informação ou selecione uma opção:
-i- página inicial
-e- esqueci uma coisa
-t- terminar
-p- pula
+Digite a informação ou
+i para voltar à página inicial.
 '''
+
+#escolher o que editar
+def e():
+    livro_escolhido = input("Qual livro quer editar? ")
+    if livro_escolhido == "i":
+        i()
+    elif livro_escolhido in lista_de_livros:
+        livro = open(f"{livro_escolhido}.txt", "r")
+        ficha = livro.readlines()
+        livro.close()
+        print(f"A ficha do livro {livro_escolhido} atualmente está assim:\n{ficha}")
+        info1 = input("Digite a informação que quer mudar. ")
+        info2 = input("Digite a informação nova. ")
+        ficha = ficha.replace(f"{info1}", f"{info2}")
+        livro = open(f"{livro_escolhido}.txt", "w")
+        livro.write(ficha)
+        livro.close()
+    print("Edição concluída com sucesso.")
+    i()
+
+
     
 
 #Ficha 0 do livro
@@ -191,9 +207,11 @@ if entrada == "a":
     print(nome)
     print(editar)
     editando = input("")
-    if editando == "d":
+    if editando == "i":
         i()
-    elif editanto == 
+    elif editanto == "e":
+            e()
+
 elif entrada == "p":
     print("Página 2 de 2")
 elif entrada == "m":
