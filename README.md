@@ -6,16 +6,16 @@ Angel Rodrigues de Santana
 
 ## Descrição do projeto
 
-[Uma programa em cli para organizar o acervo pessoal.]
+[O acervo fácil ajuda a organizar os seus livros pessoais por meio de um menu de texto.]
 
 ## Como executar
 
-[Ainda não sei.]
+[Na pasta onde estiver o arquivo .py, você abre um terminal e coloca python3 "Biblioteca pessoal.py". Tem que colocar entre aspas.]
 
 ## Bibliotecas utilizadas
 
-[Nem sei o que é.]
+[Nem usei.]
 
 ## Responsabilidades
 
-[Não sei ainda do que se trata.]
+[Eu fiz tudo, por isso está tão dessarumado. Não repara na bagunça.]
