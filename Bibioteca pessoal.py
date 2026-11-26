@@ -4,8 +4,9 @@
 #10 títulos por vez
 
 inicial='''
+BIBLIOTECA PESSOAL
+
 Página inicial
-Organizado por:
 '''
 
 menu='''
@@ -94,8 +95,7 @@ def m():
 
 pagina = 1
 def i():
-    
-    print(f"Página: {pagina}")
+    print(f"{inicial}\nPágina: {pagina}\nOrdenado por: {filtro_atual}")
     inicio = (pagina - 1) * 9
     fim = inicio + 9
     n = inicio + 1
