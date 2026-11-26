@@ -1,27 +1,307 @@
 #Bibioteca pessoal
 
-#Títulos
+
 #10 títulos por vez
+
+inicial='''
+BIBLIOTECA PESSOAL
+
+Página inicial
 '''
-Selecionar lívro
-a- 
-b-
-c-
-d- 
-e- 
-f-
-g-
-h-
-i-
-j-
-1- Menú
-2- Próxima página
+
+menu='''
+a- Adicionar livro
+e- Editar livro
+p- Próxima página
+v- Voltar página
+m- Mudar filtro
+b- Buscar livro
+s- Sair
 '''
-#Menú
+#criar arquivo com títulos
+ler_livros = open("livros.txt", "a")
+ler_livros.close()
+
+#ler os títulos dos livros e fazer uma lista
+ler_livros = open("livros.txt", "r")
+lista_de_livros = ler_livros.read().splitlines()
+ler_livros.close()
+
+#Mudar filtro
+
+#Organizar por:
+filtros='''
+i- Página inicial
+1- Título
+2- Autor(a/e)s
+3- Gênero
+4- Ano de publicação
+5- Status de leitura
+6- Local
 '''
-1- Voltar para títulos
-2- 
-3- Adicionar livro
-4- Editar livro
-5- 
+
+#filtro simples
+filtrim='''
+1- de A a Z
+2- de Z a A
+3- ordem de edição
 '''
+
+    
+'''
+    print(filtros)
+    opcoes = {"1" : "Título",
+              "2" : "Autor(a/e)s",
+              "3" : "Gênero",
+              "4" : "Ano de publicação",
+              "5" : "Status de leitura",
+              "6" : "Local"}
+    escolha = input("Escolha uma opção de filtro. ")
+    if escolha == "i":
+        return
+    if escolha not in opcoes:
+        print("Opção inválida.")
+    elif escolha in opcoes:
+        escolha = opcoes[escolha]
+        novo_filtro = []
+        for livro in lista_de_livros:
+            arquivo = open(f"{livro}.txt", "r")
+            for filtro in arquivo:
+                filtro = filtro.strip()
+                if filtro.startswith(escolha):
+                    if filtro not in novo_filtro:
+                        novo_filtro.append(filtro.replace(f"{escolha}",""))
+                        novo_filtro.sort()
+'''   
+
+filtro_atual = lista_de_livros[::-1]
+
+def m():
+    global filtro_atual, pagina
+        
+    print(filtrim)
+    escolha = input("Escolha um número correspondente a uma opção. ")
+    if escolha == "1":
+        filtro_atual.sort()
+    elif escolha == "2":
+        filtro_atual.sort(reverse=True)
+    elif escolha == "3":
+        filtro_atual = lista_de_livros[::-1]
+    else:
+        print("Opão inválida.")
+        return
+    pagina = 1
+    
+
+pagina = 1
+def i():
+    print(f"{inicial}\nPágina: {pagina}\nOrdenado por: {filtro_atual}")
+    inicio = (pagina - 1) * 9
+    fim = inicio + 9
+    n = inicio + 1
+    for livro in filtro_atual[inicio:fim]:
+        print(f"{n}- {livro}")
+        n += 1
+    print(menu)
+
+
+        
+
+def b():
+    busca = input("Digite o título do lívro completo.")
+    if busca in lista_de_livros:
+        abrir = open(f"{busca}.txt","r")
+        ficha = abrir.read()
+        print(ficha)
+        abrir.close()
+    else:
+        print("Não encontrei esse livro, não. Ou não tem ou você digitou errado.")
+        i()
+
+#Editar
+
+#Menu de cadastro
+#O mínimo necessário para cadastro é um título.
+#O Menu vai aparecendo aos poucos.
+
+editar='''
+Digite a informação ou
+i para voltar à página inicial.
+'''
+
+#escolher o que editar
+def e():
+    livro_escolhido = input("Qual livro quer editar? ")
+    if livro_escolhido == "i":
+        i()
+    elif livro_escolhido in lista_de_livros:
+        livro = open(f"{livro_escolhido}.txt", "r")
+        ficha = livro.read()
+        livro.close()
+        print(f"A ficha do livro {livro_escolhido} atualmente está assim:\n{ficha}")
+        info1 = input("Digite a informação que quer mudar.\n (copie e cole todo o texto que será editado. )")
+        info2 = input("Digite a informação nova. ")
+        ficha = ficha.replace(f"{info1}", f"{info2}")
+        livro = open(f"{livro_escolhido}.txt", "w")
+        livro.write(ficha)
+        livro.close()
+        print("Edição concluída com sucesso.")
+    i()
+
+    
+    
+
+#Ficha 0 do livro
+ficha0='''
+Título: nenhum
+Autor(a/e)s: Beltrana; Fulane; Ciclano
+Gênero: agênero
+Ano: 0000
+Nº de páginas: 0
+Língua: português
+Status de leitura: não lido
+Local: discreto sem local
+Sinopse: um livro
+Resumo: sem resumo por hoje
+'''
+
+def a():
+    global pagina
+    nome_livro = input()
+    novo_livro = open(f"{nome_livro}.txt", "a")
+    ficha = ficha0.replace("Título: nenhum", f"Título: {nome_livro}")
+    novo_livro.write(ficha)
+    novo_livro.close()
+    lista_de_livros.append(nome_livro)
+    filtro_atual[:] = lista_de_livros[::-1]
+    salvar = open("livros.txt", "a")
+    salvar.write(nome_livro + "\n")
+    salvar.close()
+    pagina = 1
+    i()
+
+
+
+
+
+#Nome do livro
+nome = '''
+Digite o nome do livro. É o mínimo que você precisa para um cadastro.
+'''
+
+#Autor(a/e)s
+
+autor='''
+b- buscar autor
+
+Digite o nome do autor, ou busque por um autor anteriormente cadastrado.
+'''
+
+
+#Lista de autores
+autores='''
+Digite a primeira letra do primeiro nome.
+'''
+#Gênero
+#Página 1
+genero='''
+0- Poesia
+1- Boy's Love (BL)
+2- Yaoi
+3- Fantasia
+4- Épico
+5- Romance
+6- Ficção científica
+7- Sobrenatural
+8- Terror
+9- Histórico
+'''
+
+#Ano
+ano='''
+Digite o ano de publicação no formato aaaa.
+Ou pare por aqui.
+'''
+
+#Nº de páginas
+numero_paginas='''
+Digite o número de páginas do livro.
+'''
+
+#Língua
+lingua='''
+0- portugês
+1- espanhol
+2- inglês
+3- japonês
+4- coreano
+5- LIBRAS
+6-
+7-
+8-
+9-
+'''
+
+#Status de leitura
+status='''
+O satatus de leitura padrão é não lido.
+1- Não lido
+2- Lendo
+3- Lido
+'''
+
+#Local
+#página 1
+local='''
+0- Discreto sem local
+1- Casa de 
+2- Estante
+3- Caixa
+4- Acervo pessoal
+5- Drive
+6- Computador
+7- Celular
+8- Kindle
+9- Kobo
+'''
+
+#sinopse
+sinopse='''
+Digite ou (ctrl+shft+c) para colar uma sinopse pronta.
+'''
+#Resumo
+resumo='''
+Diga o que você achou do livro.
+'''
+
+
+
+while True:
+    i()
+    entrada = input("")
+    if entrada == "a": #Adicionar livro
+        a()
+    elif entrada == "e": #Editar livro
+        e()
+    elif entrada == "p": #Próxima página
+        if pagina * 9 < len(lista_de_livros):
+            pagina = pagina + 1
+            i()
+        else:
+            print("Não tem mais páginas.")
+    elif entrada =="v": #Voltar página
+        if pagina > 1:
+            pagina -= 1
+        else:
+            print("Não tem página antes dessa.")
+    elif entrada == "m": #Mudar filtro
+        m()
+    elif entrada == "b": #Buscar livro
+        b()
+    elif entrada == "s": #Sair
+        print("Fechando boblioteca.")
+        break
+    else:
+        print("Opção inválida.")
+
+
