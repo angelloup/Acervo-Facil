@@ -73,9 +73,10 @@ filtrim='''
                         novo_filtro.sort()
 '''   
 
-filtro_atual = lista_de_livros.copy()
-```python
-def m():    
+filtro_atual = lista_de_livros[::-1]
+
+def m():
+    global filttro_atual    
     print(filtrim)
     escolha = input("Escolha um número correspondente a uma opção. ")
     if escolha == "1":
@@ -169,10 +170,11 @@ def a():
     novo_livro.write(ficha)
     novo_livro.close()
     lista_de_livros.append(nome_livro)
-    filtro_atual.append(nome_livro)
+    filtr_atual[:] = lista_de_livros
     salvar = open("livros.txt", "a")
     salvar.write(nome_livro + "\n")
     salvar.close()
+    i()
 
 
 
