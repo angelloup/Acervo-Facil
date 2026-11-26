@@ -4,7 +4,7 @@
 #10 títulos por vez
 
 inicial='''
-Página inicial: 1 de 1
+Página inicial
 Organizado por: Última edição
 '''
 
@@ -16,21 +16,25 @@ m- Mudar filtro
 b- Buscar livro
 x- Sair
 '''
+#criar arquivo com títulos
+ler_livros = open("livros.txt", "a")
+ler_livros.close()
 
-lista_de_livros = []
+#ler os títulos dos livros e fazer uma lista
+ler_livros = open("livros.txt", "r")
+lista_de_livros = lerlivros.read().splitlines()
+lerlivros.close()
 
+pagina = 1
 
 def pagina_inicial():
-    print(inicial)
-    print(f"1- {lista_de_livros[0]}")
-    print(f"2- {lista_de_livros[1]}")
-    print(f"3- {lista_de_livros[2]}")
-    print(f"4- {lista_de_livros[3]}")
-    print(f"5- {lista_de_livros[4]}")
-    print(f"6- {lista_de_livros[5]}")
-    print(f"7- {lista_de_livros[6]}")
-    print(f"8- {lista_de_livros[7]}")
-    print(f"9- {lista_de_livros[8]}")
+    print(f"Página: {pagina}")
+    inicio = (pagina - 1) * 9
+    fim = inicio + 9
+    n = inicio + 1
+    for livro in lista_de_livros[inicio:fim]:
+        print(f"{n}- {livro}")
+        n += 1
     print(menu)
 
 
@@ -44,7 +48,7 @@ i- Página inicial
 2- Autor(a/e)s
 3- Gênero
 4- Ano de publicação
-5- Status de leitura (ultima atualização)
+5- Status de leitura
 6- Local
 '''
 
@@ -66,16 +70,16 @@ def e():
         i()
     elif livro_escolhido in lista_de_livros:
         livro = open(f"{livro_escolhido}.txt", "r")
-        ficha = livro.readlines()
+        ficha = livro.read()
         livro.close()
         print(f"A ficha do livro {livro_escolhido} atualmente está assim:\n{ficha}")
-        info1 = input("Digite a informação que quer mudar. ")
+        info1 = input("Digite a informação que quer mudar.\n (copie e cole todo o texto que será editado. )")
         info2 = input("Digite a informação nova. ")
         ficha = ficha.replace(f"{info1}", f"{info2}")
         livro = open(f"{livro_escolhido}.txt", "w")
         livro.write(ficha)
         livro.close()
-    print("Edição concluída com sucesso.")
+        print("Edição concluída com sucesso.")
     i()
 
 
@@ -102,6 +106,9 @@ def novo_livro():
     novo_livro.write(ficha)
     novo_livro.close()
     lista_de_livros.append(nome_livro)
+    salvar = open("livros.txt", "a")
+    salvar.write(nome_livro + \n)
+    salvar.close()
 
 
 
@@ -209,11 +216,16 @@ if entrada == "a":
     editando = input("")
     if editando == "i":
         i()
-    elif editanto == "e":
+    elif editando == "e":
             e()
 
 elif entrada == "p":
-    print("Página 2 de 2")
+    if pagina * 9 < len(lista_de_livros):
+        pagina = pagina + 1
+        pagina_inicial()
+    else:
+        print("Não tem mais páginas.")
+        pagina_inicial()
 elif entrada == "m":
     print(filtro)
 elif entrada == "b":
