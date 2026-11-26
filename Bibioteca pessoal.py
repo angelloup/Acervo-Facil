@@ -26,17 +26,7 @@ ler_livros = open("livros.txt", "r")
 lista_de_livros = ler_livros.read().splitlines()
 ler_livros.close()
 
-pagina = 1
-
-def i():
-    print(f"Página: {pagina}")
-    inicio = (pagina - 1) * 9
-    fim = inicio + 9
-    n = inicio + 1
-    for livro in lista_de_livros[inicio:fim]:
-        print(f"{n}- {livro}")
-        n += 1
-    print(menu)
+#Mudar filtro
 
 #Organizar por:
 filtros='''
@@ -56,24 +46,8 @@ filtrim='''
 3- ordem de edição
 '''
 
-#Mudar filtro
-
-def m():
-    filtro_atual = lista_de_livros.copy()
-    print(filtrim)
-    escolha = input("Escolha um número correspondente a uma opção. ")
-    if escolha == "1":
-        filtro_atual.sort()
-    elif escolha == "2":
-        filtro_atual.sort(revers=True)
-    elif escolha == "3":
-        filtro_atual = lista_de_livros.copy()
-    else:
-        print("Opão inválida.")
-        i()
     
-    
-    '''
+'''
     print(filtros)
     opcoes = {"1" : "Título",
               "2" : "Autor(a/e)s",
@@ -97,7 +71,36 @@ def m():
                     if filtro not in novo_filtro:
                         novo_filtro.append(filtro.replace(f"{escolha}",""))
                         novo_filtro.sort()
- '''   
+'''   
+
+filtro_atual = lista_de_livros.copy()
+def m():    
+    print(filtrim)
+    escolha = input("Escolha um número correspondente a uma opção. ")
+    if escolha == "1":
+        filtro_atual.sort()
+    elif escolha == "2":
+        filtro_atual.sort(reverse=True)
+    elif escolha == "3":
+        filtro_atual = lista_de_livros.copy()
+    else:
+        print("Opão inválida.")
+        i()
+    
+
+pagina = 1
+def i():
+    
+    print(f"Página: {pagina}")
+    inicio = (pagina - 1) * 9
+    fim = inicio + 9
+    n = inicio + 1
+    for livro in filtro_atual[inicio:fim]:
+        print(f"{n}- {livro}")
+        n += 1
+    print(menu)
+
+
         
 
 def b():
@@ -109,7 +112,7 @@ def b():
         abrir.close()
     else:
         print("Não encontrei esse livro, não. Ou não tem ou você digitou errado.")
-        pagina_inicial()
+        i()
 
 #Editar
 
@@ -262,7 +265,7 @@ Digite ou (ctrl+shft+c) para colar uma sinopse pronta.
 resumo='''
 Diga o que você achou do livro.
 '''
-pagina_inicial()
+i()
 #Criar o arquivlo dos livros
 livros = open("livros.txt","a")
 livros.close()
@@ -272,7 +275,7 @@ while True:
     entrada = input("")
     if entrada == "a": #Adicionar livro
         a()
-    elif editando == "e": #Editar livro
+    elif entrada == "e": #Editar livro
         e()
     elif entrada == "p": #Próxima página
         if pagina * 9 < len(lista_de_livros):
