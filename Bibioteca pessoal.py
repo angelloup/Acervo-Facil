@@ -33,7 +33,6 @@ d- desistir (volta ao menu inicial)
 
 editar='''
 Digite a informação ou selecione uma opção:
-Enter - pŕoximo
 d- Desistir
 e- esqueci uma coisa
 t- terminar
@@ -136,7 +135,7 @@ local='''
 '''
 
 #sinopse
-sinops='''
+sinopse='''
 Digite ou (ctrl+shft+c) para colar uma sinopse pronta.
 '''
 #Resumo
@@ -155,11 +154,23 @@ print("7-" )
 print("8-" )
 print("9-" )
 print(menu)
-open("livros.txt","x")
+livros = open("livros.txt","x")
 
+livros.close()
 entrada = input("")
 
-if entrada == "a":
+if entrada == d:
+    print(inicial)
+elif entrada == "a":
     print(nome)
     print(editar)
-
+    entrada2 = input("")
+    livros = open("livros.txt","a")
+    novolivro = open(entrada2, "x")
+    novolivro.close()
+    livros.close()
+    print(f'O livro {entrada2} foi adicionado.')
+    print(editar)
+    entrada3 = input()
+    if entrada3 == t:
+        print(inicial)
