@@ -76,7 +76,8 @@ filtrim='''
 filtro_atual = lista_de_livros[::-1]
 
 def m():
-    global filttro_atual    
+    global filtro_atual, pagina
+        
     print(filtrim)
     escolha = input("Escolha um número correspondente a uma opção. ")
     if escolha == "1":
@@ -87,7 +88,8 @@ def m():
         filtro_atual = lista_de_livros[::-1]
     else:
         print("Opão inválida.")
-        i()
+    return
+    pagina = 1
     
 
 pagina = 1
@@ -164,13 +166,14 @@ Resumo: sem resumo por hoje
 '''
 
 def a():
+    global pagina = 1
     nome_livro = input()
     novo_livro = open(f"{nome_livro}.txt", "a")
     ficha = ficha0.replace("Título: nenhum", f"Título: {nome_livro}")
     novo_livro.write(ficha)
     novo_livro.close()
     lista_de_livros.append(nome_livro)
-    filtr_atual[:] = lista_de_livros
+    filtro_atual[:] = lista_de_livros[::-1]
     salvar = open("livros.txt", "a")
     salvar.write(nome_livro + "\n")
     salvar.close()
@@ -270,9 +273,7 @@ resumo='''
 Diga o que você achou do livro.
 '''
 
-#Criar o arquivlo dos livros
-livros = open("livros.txt","a")
-livros.close()
+
 
 while True:
     i()
