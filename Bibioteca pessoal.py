@@ -28,7 +28,7 @@ ler_livros.close()
 
 pagina = 1
 
-def pagina_inicial():
+def i():
     print(f"Página: {pagina}")
     inicio = (pagina - 1) * 9
     fim = inicio + 9
@@ -38,12 +38,8 @@ def pagina_inicial():
         n += 1
     print(menu)
 
-
-def i():
-    print(f"{inicial}\n{menu}")
-
 #Organizar por:
-filtro='''
+filtros='''
 i- Página inicial
 1- Título
 2- Autor(a/e)s
@@ -52,6 +48,42 @@ i- Página inicial
 5- Status de leitura
 6- Local
 '''
+#Mudar filtro
+filtro_atual = lista_de_livros.copy()
+def m():
+    print(filtros)
+    opcoes = {"1" : "Título"
+              "2" : "Autor(a/e)s"
+              "3" : "Gênero"
+              "4" : "Ano de publicação"
+              "5" : "Local"
+              "6" : "Local"
+              "i" : i()}
+    escolha = imput("Escolha uma opção de filtro. ")
+    if escolha in opcoes:
+        escolha = opcoes[escolha]
+        novo_filtro = []
+        for livro in lista_de_livros:
+            arquivo = open(f"{livro}.txt", "r")
+            for filtro in arquivo:
+                filtro = filtro.strip()
+                if filtro.startwith(escolha):
+                    if filtro not in novo_filtro:
+                        novo_filtro.append(filtro.replace(f"{escolha}",""))
+                        novo_filtro.sort()
+    else:
+        print("Opção inválida.")
+
+def b():
+    busca = input("Digite o título do lívro completo.")
+    if busca in lista_de_livros:
+        abrir = open(f"{buscar}.txt","r")
+        ficha = abrir.read()
+        print(ficha)
+        abrir.close()
+    else:
+        print("Não encontrei esse livro, não. Ou não tem ou você digitou errado.")
+        pagina_inicial()
 
 #Editar
 
@@ -83,7 +115,7 @@ def e():
         print("Edição concluída com sucesso.")
     i()
 
-
+    
     
 
 #Ficha 0 do livro
@@ -100,7 +132,7 @@ Sinopse: um livro
 Resumo: sem resumo por hoje
 '''
 
-def novo_livro():
+def a():
     nome_livro = input()
     novo_livro = open(f"{nome_livro}.txt", "a")
     ficha = ficha0.replace("Título: nenhum", f"Título: {nome_livro}")
@@ -210,33 +242,28 @@ livros = open("livros.txt","a")
 livros.close()
 
 while True:
-    pagina_inicial
+    i()
     entrada = input("")
-    if entrada == "a":
-        print(nome)
-        print(editar)
-        editando = input("")
-        if editando == "i":
-            i()
-        elif editando == "e":
-                e()
-
-    elif entrada == "p":
+    if entrada == "a": #Adicionar livro
+        a()
+    elif editando == "e": #Editar livro
+        e()
+    elif entrada == "p": #Próxima página
         if pagina * 9 < len(lista_de_livros):
             pagina = pagina + 1
-            pagina_inicial()
+            i()
         else:
             print("Não tem mais páginas.")
-    elif entrada =="v":
+    elif entrada =="v": #Voltar página
         if pagina > 1:
             pagina -= 1
         else:
             print("Não tem página antes dessa.")
-    elif entrada == "m":
+    elif entrada == "m": #Mudar filtro
         print(filtro)
-    elif entrada == "b":
+    elif entrada == "b": #Buscar livro
         print("(Busca")
-    elif entrada == "s":
+    elif entrada == "s": #Sair
         print("Fechando boblioteca.")
         break
     else:
