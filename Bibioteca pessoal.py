@@ -84,7 +84,7 @@ def m():
     elif escolha == "2":
         filtro_atual.sort(reverse=True)
     elif escolha == "3":
-        filtro_atual = lista_de_livros.copy()
+        filtro_atual = lista_de_livros[::-1]
     else:
         print("Opão inválida.")
         i()
