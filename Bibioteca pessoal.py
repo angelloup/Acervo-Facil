@@ -5,7 +5,7 @@
 
 inicial='''
 Página inicial
-Organizado por: Última edição
+Organizado por:
 '''
 
 menu='''
@@ -48,36 +48,58 @@ i- Página inicial
 5- Status de leitura
 6- Local
 '''
+
+#filtro simples
+filtrim='''
+1- de A a Z
+2- de Z a A
+3- ordem de edição
+'''
+
 #Mudar filtro
-filtro_atual = lista_de_livros.copy()
+
 def m():
+    filtro_atual = lista_de_livros.copy()
+    print(filtrim)
+    escolha = input("Escolha um número correspondente a uma opção. ")
+    if escolha == "1":
+        filtro_atual.sort()
+    elif escolha == "2":
+        filtro_atual.sort(revers=True)
+    elif escolha == "3":
+    
+    
+    '''
     print(filtros)
-    opcoes = {"1" : "Título"
-              "2" : "Autor(a/e)s"
-              "3" : "Gênero"
-              "4" : "Ano de publicação"
-              "5" : "Local"
-              "6" : "Local"
-              "i" : i()}
-    escolha = imput("Escolha uma opção de filtro. ")
-    if escolha in opcoes:
+    opcoes = {"1" : "Título",
+              "2" : "Autor(a/e)s",
+              "3" : "Gênero",
+              "4" : "Ano de publicação",
+              "5" : "Status de leitura",
+              "6" : "Local"}
+    escolha = input("Escolha uma opção de filtro. ")
+    if escolha == "i":
+        return
+    if escolha not in opcoes:
+        print("Opção inválida.")
+    elif escolha in opcoes:
         escolha = opcoes[escolha]
         novo_filtro = []
         for livro in lista_de_livros:
             arquivo = open(f"{livro}.txt", "r")
             for filtro in arquivo:
                 filtro = filtro.strip()
-                if filtro.startwith(escolha):
+                if filtro.startswith(escolha):
                     if filtro not in novo_filtro:
                         novo_filtro.append(filtro.replace(f"{escolha}",""))
                         novo_filtro.sort()
-    else:
-        print("Opção inválida.")
+ '''   
+        
 
 def b():
     busca = input("Digite o título do lívro completo.")
     if busca in lista_de_livros:
-        abrir = open(f"{buscar}.txt","r")
+        abrir = open(f"{busca}.txt","r")
         ficha = abrir.read()
         print(ficha)
         abrir.close()
@@ -260,9 +282,9 @@ while True:
         else:
             print("Não tem página antes dessa.")
     elif entrada == "m": #Mudar filtro
-        print(filtro)
+        m()
     elif entrada == "b": #Buscar livro
-        print("(Busca")
+        b()
     elif entrada == "s": #Sair
         print("Fechando boblioteca.")
         break
