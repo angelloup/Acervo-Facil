@@ -74,6 +74,7 @@ filtrim='''
 '''   
 
 filtro_atual = lista_de_livros.copy()
+```python
 def m():    
     print(filtrim)
     escolha = input("Escolha um número correspondente a uma opção. ")
@@ -168,6 +169,7 @@ def a():
     novo_livro.write(ficha)
     novo_livro.close()
     lista_de_livros.append(nome_livro)
+    filtro_atual.append(nome_livro)
     salvar = open("livros.txt", "a")
     salvar.write(nome_livro + "\n")
     salvar.close()
@@ -265,7 +267,7 @@ Digite ou (ctrl+shft+c) para colar uma sinopse pronta.
 resumo='''
 Diga o que você achou do livro.
 '''
-i()
+
 #Criar o arquivlo dos livros
 livros = open("livros.txt","a")
 livros.close()
