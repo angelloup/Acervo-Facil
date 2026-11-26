@@ -9,11 +9,11 @@ Organizado por: Última edição
 '''
 
 menu='''
-Menu
+a- Adicionar livro
 p- Próxima página / única página
-a- Adicionar filtro / Remover filtro
+m- Mudar filtro
 b- Buscar livro
-x- A porta da rua é cortesia da biblioteca. (sair)
+x- Sair
 '''
 #Organizar por:
 filtro='''
@@ -24,8 +24,6 @@ d- desistir (volta ao menu inicial)
 4- Ano de publicação
 5- Status de leitura (ultima atualização)
 6- Local
-7- Nº de páginas
-8- Última edição
 '''
 #Editar
 
@@ -45,8 +43,6 @@ n- novo
 
 #Ficha 0 do livro
 ficha='''
-Prmeira edição: (data e hora, minuto e segundo; este é o código do livro no sistema)
-Última edição: (data e hora, este será o filtro 0 do menu inicial)
 Título: 0
 Autor(a/e)s: Beltrana; Fulane; Ciclano
 Gênero: agênero
@@ -144,13 +140,18 @@ Diga o que você achou do livro.
 '''
 
 print(inicial)
-print(1- )
-print(2- )
-print(3- )
-print(4- )
-print(5- )
-print(6- )
-print(7- )
-print(8- )
-print(9- )
+print("1-" )
+print("2-" )
+print("3-" )
+print("4-" )
+print("5-" )
+print("6-" )
+print("7-" )
+print("8-" )
+print("9-" )
 print(menu)
+entrada = input("")
+
+if entrada == "a":
+    print()
+
