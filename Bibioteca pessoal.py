@@ -10,6 +10,7 @@ Página inicial
 '''
 
 menu='''
+Menu de opções:
 a- Adicionar livro
 e- Editar livro
 p- Próxima página
@@ -17,6 +18,7 @@ v- Voltar página
 m- Mudar filtro
 b- Buscar livro
 s- Sair
+Escolha uma opção acima.
 '''
 #criar arquivo com títulos
 ler_livros = open("livros.txt", "a")
@@ -33,7 +35,7 @@ ler_livros.close()
 filtros='''
 i- Página inicial
 1- Título
-2- Autor(a/e)s
+2- Autor(a/e)
 3- Gênero
 4- Ano de publicação
 5- Status de leitura
@@ -75,17 +77,20 @@ filtrim='''
 '''   
 
 filtro_atual = lista_de_livros[::-1]
-
+ordem = "cadastro"
 def m():
-    global filtro_atual, pagina
+    global filtro_atual, pagina, ordem
         
     print(filtrim)
     escolha = input("Escolha um número correspondente a uma opção. ")
     if escolha == "1":
         filtro_atual.sort()
+        ordem = "A a Z"
     elif escolha == "2":
+        ordem = "Z a A"
         filtro_atual.sort(reverse=True)
     elif escolha == "3":
+        ordem = "cadastro"
         filtro_atual = lista_de_livros[::-1]
     else:
         print("Opão inválida.")
@@ -95,7 +100,9 @@ def m():
 
 pagina = 1
 def i():
-    print(f"{inicial}\nPágina: {pagina}\nOrdenado por: {filtro_atual}")
+    global ordem
+    print(f"\n\n\n\n")
+    print(f"{inicial}\nPágina: {pagina}\nOrdenado por: {ordem}")
     inicio = (pagina - 1) * 9
     fim = inicio + 9
     n = inicio + 1
