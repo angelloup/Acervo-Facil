@@ -131,6 +131,7 @@ i para voltar à página inicial.
 
 #escolher o que editar
 def e():
+    print(lista_de_livros)
     livro_escolhido = input("Qual livro quer editar? ")
     if livro_escolhido == "i":
         i()
@@ -146,7 +147,6 @@ def e():
         livro.write(ficha)
         livro.close()
         print("Edição concluída com sucesso.")
-    i()
 
     
     
@@ -167,7 +167,7 @@ Resumo: sem resumo por hoje
 
 def a():
     global pagina
-    nome_livro = input()
+    nome_livro = input("Digite o nome do livro que quer cadastrar. ")
     novo_livro = open(f"{nome_livro}.txt", "a")
     ficha = ficha0.replace("Título: nenhum", f"Título: {nome_livro}")
     novo_livro.write(ficha)
@@ -178,7 +178,7 @@ def a():
     salvar.write(nome_livro + "\n")
     salvar.close()
     pagina = 1
-    i()
+    
 
 
 
