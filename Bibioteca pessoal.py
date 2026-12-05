@@ -46,8 +46,8 @@ Digite a informação ou
 i para voltar à página inicial.
 '''
 
-ficha0='''
-0- Título: nenhum
+#Ficha 0 do livro
+ficha0='''0- Título: nenhum
 1- Autor(a/e)s: esquecido
 2- Gênero: esqueci
 3- Ano: 0000
@@ -160,10 +160,10 @@ lista_de_livros = ler_livros.read().splitlines()
 ler_livros.close()
 
 
-
-
+lista_menus = [] #["1", "2", "3", "4", "5", "6", "7", "8", "9", "0", "i", "a", "b", "e"]
 filtro_atual = lista_de_livros[::-1]
 ordem = "cadastro"
+
 def m():
     global filtro_atual, pagina, ordem
     ordem = escolha
@@ -231,36 +231,47 @@ def b():
 
 
 #escolher o que editar
-def e():
+def editar():
+    lista_menus = ["1", "2", "3", "4", "5", "6", "7", "8", "9", "0", "i", "a", "b", "e"]
     print(lista_de_livros)
-    livro_escolhido = input("Qual livro quer editar? ")
+    livro_escolhido = input("Qual livro que editar?")
     livro_escolhido = livro_escolhido.strip()
-    for livro in livro_escolhido:
-        if livro_escolhido.lower() == livro.strip():
+    for livro in lista_de_livros:
+        if livro_escolhido.lower() == livro.lower(): #evita repetição
             livro_escolhido = livro
-            break
-    if livro_escolhido == "i":
+            break 
+    if livro_escolhido == "i": #página inicial
         return
-    elif livro_escolhido in lista_de_livros:
-        livro = open(f"{livro_escolhido}.txt", "r")
-        ficha = livro.read()
-        livro.close()
-        print(f"A ficha do livro {livro_escolhido} atualmente está assim:\n{ficha}")
-        info1 = input("Digite a informação que quer mudar.\n (copie e cole todo o texto que será editado. )")
-        info2 = input("Digite a informação nova. ")
-        if not info1 or info1 not in ficha:
-            print("Informação não encontrada ou inexistente\nTente novamente.")
-            return
-        else:
-            ficha = ficha.replace(f"{info1}", f"{info2}", 1)
-            livro = open(f"{livro_escolhido}.txt", "w")
-            livro.write(ficha)
-            livro.close()
-            print("Edição concluída com sucesso.")
+    if livro_escolhido not in lista_de_livros:
+        print("Achei não, visse.")
+        return
     else:
-        print("Achei esse livro não, visse.")
+        if livro_escolhido in lista_de_livros:
+            livro = open(f"{livro_escolhido}.txt", "r")
+            ficha = livro.read()
+            print(f"A ficha do livro {livro_escolhido} atualmente está assim:\n{ficha}")
+            livro.close()
+            ficha = ficha.splitlines()
+            selecao = input("Digite o número da informação que quer mudar. \nOu 'i' para voltar ao menu inicial.")
+            if selecao == "i":
+                return
+            else:
+                selecao = int(selecao)
+                nova_info = input("Digite a nova informação: ")
+                linha = ficha[selecao]
+                partir = ficha.split(": ", 1)
+                troca = partir[0] + ": " + nova_info
+                ficha[selecao] = troca
+                livro = open(f"{livro_escolhido}.txt", "w")
+                livro.writelines(ficha)
+                livro.close()
+                print("Edição concluída com sucesso.")
+    lista_menus = []
+    return
+        
+    
 
-#Ficha 0 do livro
+
 
 
 def a():
@@ -295,34 +306,13 @@ def a():
     pagina = 1
     
 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
 while True:
     i()
     entrada = input("")
     if entrada == "a": #Adicionar livro
         a()
     elif entrada == "e": #Editar livro
-        e()
+        editar()
     elif entrada == "p": #Próxima página
         if pagina * 10 < len(lista_de_livros):
             pagina = pagina + 1
