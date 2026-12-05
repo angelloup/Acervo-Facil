@@ -1,21 +1,9 @@
 # Acervo Fácil
 
-## Integrante
+A documentação completa está no [README.txt](README.txt) — nome, descrição, como executar, bibliotecas e responsabilidades.
 
-Angel Rodrigues de Santana
+Resumo: um caderno de biblioteca pessoal em modo texto, em Python puro.
 
-## Descrição do projeto
-
-[O acervo fácil ajuda a organizar os seus livros pessoais por meio de um menu de texto.]
-
-## Como executar
-
-[Na pasta onde estiver o arquivo .py, você abre um terminal e coloca python3 "Bibioteca pessoal.py". Tem que colocar entre aspas.]
-
-## Bibliotecas utilizadas
-
-[Nem usei.]
-
-## Responsabilidades
-
-[Eu fiz tudo, por isso está tão dessarumado. Não repara na bagunça.]
+```bash
+python3 biblioteca_pessoal.py
+```

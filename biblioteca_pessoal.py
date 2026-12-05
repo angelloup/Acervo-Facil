@@ -269,12 +269,12 @@ def a():
     global pagina
     nome_livro = input("Digite o nome do livro que quer cadastrar. ")
     nome_livro = nome_livro.strip()
-    if nome_livro.lower == "livros":
+    if nome_livro.lower() == "livros":
         print("Este título não pode ser usado.")
-    if nome_livro.lower =="i":
+    if nome_livro.lower() == "i":
         print("Esse nome não pode escolher.")
         return
-    if "/" in nome_livro.lower:
+    if "/" in nome_livro.lower():
         print("O título não pode ter / tira isso daí.")
         return
     if nome_livro == "":
