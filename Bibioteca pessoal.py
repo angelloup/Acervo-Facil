@@ -259,8 +259,8 @@ def editar():
                 selecao = int(selecao)
                 nova_info = input("Digite a nova informação: ")
                 linha = ficha[selecao]
-                partir = ficha.split(": ", 1)
-                troca = partir[0] + ": " + nova_info
+                partir = linha.split(": ", 1)
+                troca = f"{partir[0]}: {nova_info}\n"
                 ficha[selecao] = troca
                 livro = open(f"{livro_escolhido}.txt", "w")
                 livro.writelines(ficha)
