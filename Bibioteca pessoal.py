@@ -239,11 +239,11 @@ def editar():
     for livro in lista_de_livros:
         if livro_escolhido.lower() == livro.lower(): #evita repetição
             livro_escolhido = livro
-            break 
-    if livro_escolhido == "i": #página inicial
-        return
+            break
     if livro_escolhido not in lista_de_livros:
-        print("Achei não, visse.")
+        print("Achei isso daí não, visse.")
+        return
+    if livro_escolhido == "i": #página inicial
         return
     else:
         if livro_escolhido in lista_de_livros:
@@ -253,6 +253,9 @@ def editar():
             livro.close()
             ficha = ficha.splitlines()
             selecao = input("Digite o número da informação que quer mudar. \nOu 'i' para voltar ao menu inicial.")
+            if selecao >= len(ficha) or selecao not in lista_menus:
+                print("Opção não encontrada.")
+                return
             if selecao == "i":
                 return
             else:
@@ -260,11 +263,11 @@ def editar():
                 nova_info = input("Digite a nova informação: ")
                 linha = ficha[selecao]
                 partir = linha.split(": ", 1)
-                troca = f"{partir[0]}: {nova_info}\n"
+                troca = f"{partir[0]}: {nova_info}"
                 ficha[selecao] = troca
                 livro = open(f"{livro_escolhido}.txt", "w")
                 for info in ficha:
-                    livro.writelines(f"{info}\n")
+                    livro.write(f"{info}\n")
                 livro.close()
                 print("Edição concluída com sucesso.")
     lista_menus = []
