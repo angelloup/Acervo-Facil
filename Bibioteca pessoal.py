@@ -41,11 +41,6 @@ filtrim='''
 3- os últimos serão os primeiros
 '''
 
-editar='''
-Digite a informação ou
-i para voltar à página inicial.
-'''
-
 #Ficha 0 do livro
 ficha0='''0- Título: nenhum
 1- Autor(a/e)s: esquecido
@@ -166,7 +161,6 @@ ordem = "cadastro"
 
 def m():
     global filtro_atual, pagina, ordem
-    ordem = escolha
     print(filtrim)
     escolha = input("Escolha um número correspondente a uma opção. ")
     if escolha == "1":
@@ -186,13 +180,7 @@ def m():
 
 pagina = 1
 def i():
-    global ordem
-    if ordem == "1":
-        nome_ordem = "A a Z"
-    elif ordem == "2":
-        nome_ordem == "Z a A"
-    else:
-        nome_ordem == "Nome de cadastro"
+    nome_ordem = ordem
 
     print(f"\n\n\n\n")
     print(f"{inicial}\nPágina: {pagina}\nOrdenado por: {nome_ordem}")
@@ -220,7 +208,7 @@ def b():
         abrir.close()
     else:
         print("Não encontrei esse livro, não. Ou não tem ou você digitou errado.")
-        i()
+        
 
 #Editar
 
@@ -281,27 +269,31 @@ def editar():
 def a():
     global pagina
     nome_livro = input("Digite o nome do livro que quer cadastrar. ")
-    if nome_livro =="i":
-        print("Esse nome não pode escolher.")
-    if "/" in nome_livro:
-        print("O título não pode ter / tira isso daí.")
     nome_livro = nome_livro.strip()
-    if nome_livro == " ":
+    if nome_livro.lower == livros:
+        print("Este título não pode ser usado.")
+    if nome_livro.lower =="i":
+        print("Esse nome não pode escolher.")
+        return
+    if "/" in nome_livro.lower:
+        print("O título não pode ter / tira isso daí.")
+        return
+    if nome_livro == "":
         print("Ou digita um título ou esquece.")
         return
     for livro in lista_de_livros:
         if nome_livro.lower() == livro.lower():
             print(f"Este livro já foi cadastrado.\nEdite ou cadastre um novo livro.")
-        return
+            return
     novo_livro = open(f"{nome_livro}.txt", "a")
     ficha = ficha0.replace("Título: nenhum", f"Título: {nome_livro}")
     novo_livro.write(ficha)
     novo_livro.close()
     lista_de_livros.append(nome_livro)
     filtro_atual[:] = lista_de_livros[::-1]
-    if ordem == "1":
+    if ordem == "A a Z":
         filtro_atual.sort()
-    elif ordem == "2":
+    elif ordem == "Z a A":
         filtro_atual.sort(reverse=True)
     
     salvar = open("livros.txt", "a")
