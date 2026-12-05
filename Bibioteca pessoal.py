@@ -263,7 +263,8 @@ def editar():
                 troca = f"{partir[0]}: {nova_info}\n"
                 ficha[selecao] = troca
                 livro = open(f"{livro_escolhido}.txt", "w")
-                livro.writelines(ficha)
+                for info in ficha:
+                    livro.writelines(f"{info}\n")
                 livro.close()
                 print("Edição concluída com sucesso.")
     lista_menus = []
