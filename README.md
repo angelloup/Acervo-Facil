@@ -10,7 +10,7 @@ Angel Rodrigues de Santana
 
 ## Como executar
 
-[Na pasta onde estiver o arquivo .py, você abre um terminal e coloca python3 "Biblioteca pessoal.py". Tem que colocar entre aspas.]
+[Na pasta onde estiver o arquivo .py, você abre um terminal e coloca python3 "Bibioteca pessoal.py". Tem que colocar entre aspas.]
 
 ## Bibliotecas utilizadas
 
